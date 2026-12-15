@@ -99,7 +99,7 @@ def recolor(text):
         return m.group(0) if not role else f'rgba(var(--c-{role}-rgb),{m.group(4)})'
     text = re.sub(r'rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)', rgba, text)
     # meta theme-color לא תומך במשתנים
-    text = re.sub(r'(theme-color" content=")#[0-9A-Fa-f]{6}', lambda m: m.group(1) + PALETTE['plum'][0], text)
+    text = re.sub(r'(theme-color" content=")#[0-9A-Fa-f]{6}', lambda m: m.group(1) + PALETTE['mauve'][0], text)
     def hexc(m):
         role = OLD.get(_rgb(m.group(1)))
         return m.group(0) if not role else f'var(--c-{role})'
