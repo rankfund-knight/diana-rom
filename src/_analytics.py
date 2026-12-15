@@ -6,18 +6,29 @@
 #   Every other page (treatments, legal) gets the same notice injected before </body>, so a visitor
 #   who lands straight on a treatment page from Google is asked too.
 #
-# GA4 measurement ID: set GA4_ID below, or pass it at build time: GA4_ID=G-XXXXXXXXXX py _build_package.py
-# While it is empty the notice still works, but nothing is loaded and no data is sent.
-import os, re
+# GA4 measurement ID: GA4_ID below (override at build time: GA4_ID=G-... py _build_package.py; empty = off).
+# GA4 runs only on the hosts in GA4_HOSTS, so preview/test traffic (*.pages.dev, localhost) never reaches
+# the property. To test on a preview, open the page with ?ga=debug (sticks for that browser tab session).
+# Events: whatsapp_click, phone_click, quiz_complete (home quiz result shown).
+import os, re, json
 
-GA4_ID = os.environ.get('GA4_ID', '')  # e.g. 'G-ABC123XYZ9'
+GA4_ID = os.environ.get('GA4_ID', 'G-JV5YJNLC6Q')
+GA4_HOSTS = os.environ.get('GA4_HOSTS', 'dianarom.co.il,www.dianarom.co.il').split(',')
 
-_HEAD = '''<script id="analytics">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+_HEAD = r'''<script id="analytics">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-(function(){var ID='%s',on=false;window.drAnalytics=function(v){if(v!=='all'||!/^G-[A-Z0-9]+$/.test(ID))return;
+(function(){var ID='%s',H=%s,on=false,dbg=false;try{if(/[?&]ga=debug/.test(location.search))sessionStorage.setItem('dr-ga-debug','1');dbg=sessionStorage.getItem('dr-ga-debug')==='1'}catch(e){}
+var ok=/^G-[A-Z0-9]+$/.test(ID)&&(H.indexOf(location.hostname)>=0||dbg);
+window.drAnalytics=function(v){if(v!=='all'||!ok)return;
 gtag('consent','update',{analytics_storage:'granted'});if(on)return;on=true;
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
-gtag('js',new Date());gtag('config',ID,{anonymize_ip:true})};
+gtag('js',new Date());gtag('config',ID,dbg?{debug_mode:true}:{})};
+var ev=function(n,p){if(on)gtag('event',n,p||{})};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+if(/wa\.me|api\.whatsapp\.com/.test(h))ev('whatsapp_click',{link_url:h,page_path:location.pathname});
+else if(/^tel:/.test(h))ev('phone_click',{link_url:h,page_path:location.pathname})},true);
+document.addEventListener('DOMContentLoaded',function(){var r=document.querySelector('#p2 .result'),sent=false;if(!r||!window.MutationObserver)return;
+new MutationObserver(function(){if(!r.hidden&&!sent){sent=true;ev('quiz_complete',{page_path:location.pathname})}}).observe(r,{attributes:true,attributeFilter:['hidden']})});
 var v=null;try{v=localStorage.getItem('dr-consent')}catch(e){}if(v)window.drAnalytics(v)})();</script>'''
 
 _BANNER = '''<div class="cookies" id="ck-auto" role="region" aria-label="הודעה על עוגיות" hidden>
@@ -39,7 +50,7 @@ def sync(html):
     if '</head>' not in html:
         return html
     i = html.find('</head>')
-    html = html[:i] + (_HEAD % GA4_ID) + html[i:]
+    html = html[:i] + (_HEAD % (GA4_ID, json.dumps(GA4_HOSTS))) + html[i:]
     if 'class="cookies"' not in html and '</body>' in html:
         i = html.rfind('</body>')
         html = html[:i] + _BANNER + html[i:]
