@@ -18,6 +18,6 @@ npm run preview:prod   # production build (indexable, prod robots/sitemap) -> di
 Regenerating treatment pages needs Pillow (`pip install pillow`).
 
 ## Deploy
-`.github/workflows/deploy-pages.yml` deploys every push to a Cloudflare Pages preview URL (`<branch>.<project>.pages.dev`) once the repo has
+`.github/workflows/deploy-pages.yml` deploys every push to a branch other than `main` to a Cloudflare Pages preview URL (`<branch>.<project>.pages.dev`) once the repo has
 variable `CF_PAGES_PROJECT` and secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Current test site: diana-rom-neww.pages.dev.
 Do not publish the production build to dianarom.co.il without approval from Shlomit and Michal.

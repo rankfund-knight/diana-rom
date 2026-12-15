@@ -1,6 +1,8 @@
 name: Deploy to Cloudflare Pages (test build, noindex)
 on:
   push:
+    # main is not deployed here, so the production site is never touched by CI
+    branches-ignore: [main]
   workflow_dispatch:
 jobs:
   deploy:
