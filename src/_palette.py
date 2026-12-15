@@ -41,11 +41,28 @@ def _rgb(h):
     if len(h) == 3: h = ''.join(c * 2 for c in h)
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
+# האתר הנוכחי בהיר: רקע לבן וורוד-אפרפר, טקסט בצפחה כהה, והשזיף רק כהדגשה (כפתורים, פס יצירת קשר).
+# מקטעים שעוצבו כהים הופכים כאן לבהירים, בלי לגעת בעיצוב שלהם: מחליפים את משתני הצבע בתוך המקטע.
+# (רקע, רקע משני) -> בוררים
+LIGHT = [
+    (('#FFFFFF', '#F3EDEF'), '#p2,.dark,.foot'),
+    (('#D2C3C8', '#C9B8BE'), '#p1,#p4,#p8 footer,.hero.dark'),
+]
+# נשארים בשזיף (מעט, כמו באתר הנוכחי): #p8 .loc (מיקום ויצירת קשר), כרטיסי .sq, סרגל הקפיצה nav.jump
+
+def _vars(d):
+    return ';'.join(f'--c-{k}:{v};--c-{k}-rgb:{",".join(map(str, _rgb(v)))}' for k, v in d.items())
+
 def root_css():
-    parts = []
-    for k, (v, _) in PALETTE.items():
-        parts.append(f'--c-{k}:{v};--c-{k}-rgb:{",".join(map(str, _rgb(v)))}')
-    return '/* palette:start */:root{' + ';'.join(parts) + '}/* palette:end */'
+    css = ':root{' + _vars({k: v for k, (v, _) in PALETTE.items()}) + '}'
+    ink, accent = PALETTE['ink'][0], PALETTE['plum'][0]
+    for (bg, bg2), sel in LIGHT:
+        css += sel + '{' + _vars({'plum': bg, 'plum-2': bg2, 'deep': bg, 'deep-2': '#FFFFFF', 'cream': ink,
+                                   'mauve': accent, 'mauve-2': accent, 'mauve-hi': accent})
+        # משתנים מקומיים שהוגדרו ברמה גבוהה יותר עוברים בירושה כערך מחושב, לכן מגדירים אותם מחדש
+        css += (';--plum:var(--c-plum);--plum2:var(--c-plum-2);--deep:var(--c-deep);--cream:var(--c-cream);'
+                '--mauve:var(--c-mauve);--line:rgba(var(--c-cream-rgb),.2);--dline:rgba(var(--c-cream-rgb),.2);color:var(--c-cream)}')
+    return '/* palette:start */' + css + '/* palette:end */'
 
 PAL_RE = re.compile(r'/\* palette:start \*/.*?/\* palette:end \*/', re.S)
 
