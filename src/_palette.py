@@ -19,6 +19,11 @@ PALETTE = {
     'cream':     ('#FFFFFF', 'טקסט על רקע כהה ורקע בהיר ראשי'),
     'ivory':     ('#F3EDEF', 'רקע בהיר של מקטעים'),
     'sand':      ('#E4D9DD', 'רקע בהיר משני'),
+    # הדגשה שלא מתהפכת במקטעים הבהירים (כפתורים ראשיים, מצב פעיל)
+    'accent':       ('#5F4258', 'כפתור ראשי ומצב פעיל'),
+    'accent-hover': ('#493447', 'ריחוף על כפתור ראשי'),
+    'accent-press': ('#3E2D3C', 'לחיצה על כפתור ראשי'),
+    'card-line':    ('#E8DFE2', 'מסגרת דקה לכרטיסים וסרגלים בהירים'),
 }
 
 # צבע ישן (RGB) -> תפקיד
@@ -45,10 +50,23 @@ def _rgb(h):
 # מקטעים שעוצבו כהים הופכים כאן לבהירים, בלי לגעת בעיצוב שלהם: מחליפים את משתני הצבע בתוך המקטע.
 # (רקע, רקע משני) -> בוררים
 LIGHT = [
-    (('#FFFFFF', '#F3EDEF'), '#p2,.dark,.foot'),
+    (('#FFFFFF', '#F3EDEF'), '#p2,.dark,.foot,.sq,.jump'),
     (('#D2C3C8', '#C9B8BE'), '#p1,#p4,#p8 footer,.hero.dark'),
+    (('#F3EDEF', '#EAE1E4'), '#p3 .sq'),
 ]
-# נשארים בשזיף (מעט, כמו באתר הנוכחי): #p8 .loc (מיקום ויצירת קשר), כרטיסי .sq, סרגל הקפיצה nav.jump
+# נשארים בשזיף (מעט, כמו באתר הנוכחי): #p8 .loc (מיקום ויצירת קשר) והכפתור הצף של וואטסאפ.
+
+# כפתורים ראשיים בשזיף, כרטיסים עם מסגרת דקה, סרגל קפיצה לבן עם סימון פעיל בשזיף.
+# הקידומת html body נותנת עדיפות על פני כללי הדף שמופיעים אחרי הבלוק הזה.
+UI = '''
+html body :is(#p1 .btn,#p1 .wa-btn,#p2 .btn:not(.ghost),.btn:not(.ghost),.wa-btn){background:var(--c-accent);color:#fff!important;transition:background-color .18s ease}
+html body :is(#p1 .btn,#p1 .wa-btn,#p2 .btn:not(.ghost),.btn:not(.ghost),.wa-btn,.wa-float):hover{background:var(--c-accent-hover)}
+html body :is(#p1 .btn,#p1 .wa-btn,#p2 .btn:not(.ghost),.btn:not(.ghost),.wa-btn,.wa-float):active{background:var(--c-accent-press)}
+html body .sq{border:1px solid var(--c-card-line)}
+html body .sq::before{display:none}
+html body .jump{border-bottom:1px solid var(--c-card-line)}
+html body .jump a:is(:hover,.on){color:var(--c-accent);border-bottom:2px solid var(--c-accent)}
+'''.replace('\n', '')
 
 def _vars(d):
     return ';'.join(f'--c-{k}:{v};--c-{k}-rgb:{",".join(map(str, _rgb(v)))}' for k, v in d.items())
@@ -62,7 +80,7 @@ def root_css():
         # משתנים מקומיים שהוגדרו ברמה גבוהה יותר עוברים בירושה כערך מחושב, לכן מגדירים אותם מחדש
         css += (';--plum:var(--c-plum);--plum2:var(--c-plum-2);--deep:var(--c-deep);--cream:var(--c-cream);'
                 '--mauve:var(--c-mauve);--line:rgba(var(--c-cream-rgb),.2);--dline:rgba(var(--c-cream-rgb),.2);color:var(--c-cream)}')
-    return '/* palette:start */' + css + '/* palette:end */'
+    return '/* palette:start */' + css + UI + '/* palette:end */'
 
 PAL_RE = re.compile(r'/\* palette:start \*/.*?/\* palette:end \*/', re.S)
 
