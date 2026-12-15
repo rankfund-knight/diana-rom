@@ -48,9 +48,9 @@ for n in ['og-share.jpg', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png']:
     shutil.copy(D / n, OUT / n)
 
 # פלטת הצבעים: מסנכרן את בלוק ה-:root בכל דף מתוך _palette.py (מקור אמת יחיד לצבעים)
-sys.path.insert(0, str(D)); import _palette, _fonts, _lightbox, _google_rating
+sys.path.insert(0, str(D)); import _palette, _fonts, _lightbox, _analytics, _google_rating
 for f in OUT.glob('*.html'):
-    f.write_text(_google_rating.sync(_lightbox.sync(_fonts.sync(_palette.sync(f.read_text(encoding='utf-8'))))), encoding='utf-8')
+    f.write_text(_google_rating.sync(_analytics.sync(_lightbox.sync(_fonts.sync(_palette.sync(f.read_text(encoding='utf-8')))))), encoding='utf-8')
 
 # קישורים פנימיים ישירות לכתובות הנקיות (בלי .html ובלי הפניות מיותרות)
 SLUGS = set(['index', 'treatments'] + PAGES + LEGAL)
