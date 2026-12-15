@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דיאנה רום | חלקים 8-9: מיקום ופוטר (שזיף)</title>
+<style>
+body{--plum:#2B1823;--deep:#21121B;--cream:#EFE6DC;--mauve:#E7B9CC;--line:rgba(239,230,220,.16)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Assistant,'Noto Sans Hebrew',sans-serif;background:var(--plum);color:var(--cream)}
+.serif{font-family:'Frank Ruhl Libre','Frank Ruehl CLM','Frank Ruhl Hofshi',serif}
+.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.loc{display:grid;grid-template-columns:1fr 560px;gap:80px;padding:110px 64px;align-items:center;background-color:var(--plum)}
+.eyebrow{font-size:15px;letter-spacing:.14em;color:var(--mauve)}
+h2{font-weight:300;font-size:56px;line-height:1.1;margin-top:18px}
+h2 i{font-style:normal;color:var(--mauve)}
+.from{font-size:17px;font-weight:300;opacity:.8;margin-top:16px;line-height:1.7}
+.hours{margin-top:34px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours span{opacity:.75}
+.hours b{font-weight:400;letter-spacing:.04em}
+.btns{display:flex;gap:12px;margin-top:36px}
+.btns a{font-size:16px;letter-spacing:.06em;padding:16px 26px;border:1px solid rgba(239,230,220,.45)}
+.btns a.main{background:var(--cream);color:var(--plum);border-color:var(--cream);font-weight:600}
+.map{position:relative;height:560px;overflow:hidden;background:#3A2230}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;top:44%;left:52%;transform:translate(-50%,-100%);text-align:center}
+.pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--cream);margin:10px auto 0;box-shadow:0 0 0 8px rgba(239,230,220,.18),0 0 0 18px rgba(239,230,220,.07)}
+.pin span{display:block;background:var(--cream);color:var(--plum);font-size:14.5px;letter-spacing:.1em;padding:9px 14px;white-space:nowrap}
+.map .note{position:absolute;bottom:18px;right:18px;font-size:14px;letter-spacing:.14em;background:rgba(33,18,27,.75);padding:7px 12px;color:var(--mauve)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) sepia(.18) contrast(.95)}
+.map.live .pin,.map.live svg{display:none}
+.map .note{z-index:2;text-decoration:none;color:var(--cream)}
+footer{background-color:var(--deep);padding:70px 64px 30px}
+.ft{display:grid;grid-template-columns:260px 1fr 220px 180px;gap:56px;padding-bottom:50px;border-bottom:1px solid var(--line)}
+.ft img{height:38px}
+.ft .addr{font-size:15px;line-height:1.8;opacity:.78;margin-top:22px}
+.ft h3{font-size:15px;letter-spacing:.1em;color:var(--mauve);font-weight:400;margin-bottom:18px}
+.tl{columns:2;column-gap:30px;list-style:none;padding:0}
+.tl li{font-size:15px;line-height:2.1;opacity:.82}
+.ft ul.plain{list-style:none;padding:0}
+.ft ul.plain li{font-size:15px;line-height:2.1;opacity:.82}
+.bottom{display:flex;justify-content:space-between;padding-top:24px;font-size:14.5px;letter-spacing:.08em;opacity:.6}
+.bottom nav{display:flex;gap:24px}
+.bottom{align-items:center}
+.credit{font-size:14px;letter-spacing:.1em}
+.credit b{font-weight:400;color:var(--mauve)}
+@media (max-width:980px){.loc{grid-template-columns:1fr;gap:40px;padding:72px 22px}
+h2{font-size:38px}
+.btns{flex-wrap:wrap}
+.map{height:340px}
+footer{padding:56px 22px 26px}
+.ft{grid-template-columns:1fr 1fr;gap:36px 24px}
+.ft>div:first-child,.ft>div:nth-child(2){grid-column:1/-1}
+.tl{columns:2}
+.bottom{flex-direction:column;align-items:flex-start;gap:16px}
+.bottom nav{flex-wrap:wrap;gap:6px 18px}}
+</style>
+</head>
+<body>
+<section class="loc grain" aria-labelledby="l-h">
+  <div>
+    <p class="eyebrow">איך מגיעים</p>
+    <h2 id="l-h" class="serif">אודם 10, עדי.<br><i>עמק יזרעאל.</i></h2>
+    <p class="from">מגיעות אלינו מכל עמק יזרעאל, וגם מחיפה, מהקריות, מנשר ואפילו מתל אביב.</p>
+    <div class="hours">
+      <div><span>ראשון עד חמישי</span><b dir="ltr">9:00–20:00</b></div>
+      <div><span>שישי</span><b dir="ltr">9:00–14:00</b></div>
+      <div><span>שבת</span><b>סגור</b></div>
+    </div>
+    <div class="btns">
+      <a class="main" href="https://wa.me/972524339725">וואטסאפ · <span dir="ltr">052-433-9725</span></a>
+      <a href="tel:+972524339725">חיוג</a>
+      <a href="https://waze.com/ul?q=%D7%90%D7%95%D7%93%D7%9D%2010%2C%20%D7%A2%D7%93%D7%99&navigate=yes" target="_blank" rel="noopener">ניווט ב-Waze</a>
+    </div>
+  </div>
+
+  <div class="map grain" id="gmap" data-embed="https://maps.google.com/maps?q=%D7%90%D7%95%D7%93%D7%9D%2010%2C%20%D7%A2%D7%93%D7%99&amp;z=15&amp;hl=iw&amp;output=embed">
+    <svg aria-hidden="true" viewBox="0 0 560 560" preserveAspectRatio="xMidYMid slice" fill="none" stroke="rgba(239,230,220,.13)" stroke-width="1.2">
+      <path d="M-20 120 C120 140 220 90 330 150 S520 210 600 180"/>
+      <path d="M-20 300 C90 280 200 330 300 300 S470 250 600 290" stroke-width="2.2" stroke="rgba(231,185,204,.30)"/>
+      <path d="M140 -20 C160 120 120 240 170 360 S190 520 170 600"/>
+      <path d="M380 -20 C360 100 420 220 390 330 S350 480 400 600"/>
+      <path d="M-20 430 C140 420 260 470 380 430 S520 400 600 420"/>
+      <path d="M250 -20 C270 80 240 160 290 250 S310 420 280 600" stroke-dasharray="4 6"/>
+      <circle cx="292" cy="247" r="120" stroke="rgba(231,185,204,.12)"/>
+    </svg>
+    <div class="pin" aria-hidden="true"><span>דיאנה רום · אודם 10</span><i></i></div>
+    <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%90%D7%95%D7%93%D7%9D%2010%2C%20%D7%A2%D7%93%D7%99" target="_blank" rel="noopener">פתיחה בגוגל מפות ←</a>
+  </div>
+</section>
+
+<footer class="grain">
+  <div class="ft">
+    <div>
+      <img src="נכסים/logo-cream.png" alt="דיאנה רום, בית של יופי">
+      <p class="addr">אודם 10, עדי, עמק יזרעאל<br><span dir="ltr">052-433-9725</span><br>מאז 1994</p>
+    </div>
+    <div>
+      <h3>טיפולים</h3>
+      <ul class="tl">
+        <li><a href="דף-טיפול-SHR-שזיף.html">הסרת שיער SHR</a></li><li><a href="דף-טיפול-אקנה-נוער-שזיף.html">טיפולי אקנה לנוער</a></li><li><a href="דף-טיפול-before-aging-שזיף.html">BEFORE AGING</a></li><li><a href="דף-טיפול-aging-time-שזיף.html">AGING TIME</a></li><li><a href="דף-טיפול-lets-glow-שזיף.html">LET'S GLOW</a></li><li><a href="דף-טיפול-rf-שזיף.html">RF גלי רדיו</a></li><li><a href="דף-טיפול-דרמה-פן-שזיף.html">דרמה פן ואקסוזומים</a></li><li><a href="דף-טיפול-pdrn-שזיף.html"><bdi dir="ltr">PDRN · Longevity</bdi></a></li><li><a href="דף-טיפול-geneo-שזיף.html"><bdi dir="ltr">Geneo+</bdi></a></li><li><a href="דף-טיפול-פילינג-שזיף.html">פילינג והבהרה</a></li><li><a href="דף-טיפול-כלות-שזיף.html">טיפול יופי וזוהר</a></li><li><a href="דף-טיפול-ריסים-שזיף.html">הלחמת ריסים</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>דיאנה רום</h3>
+      <ul class="plain"><li><a href="#why">הסיפור שלנו והצוות</a></li><li><a href="#boutique">הבוטיק</a></li><li><a href="https://mayachen.co.il" target="_blank" rel="noopener">ספא ראש · מאיה חן</a></li><li><a href="#faq">שאלות נפוצות</a></li></ul>
+    </div>
+    <div>
+      <h3>עוקבות</h3>
+      <ul class="plain"><li><a href="https://www.instagram.com/diana_rom_beauty/" target="_blank" rel="noopener">אינסטגרם</a></li><li><a href="https://www.facebook.com/share/1AHC4o1RVc/" target="_blank" rel="noopener">פייסבוק</a></li></ul>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 דיאנה רום, בית של יופי</span>
+    <nav><a href="הצהרת-נגישות.html">הצהרת נגישות</a><a href="מדיניות-פרטיות.html">מדיניות פרטיות</a><a href="תנאי-שימוש.html">תנאי שימוש</a><a href="#" class="ck">הגדרות עוגיות</a></nav>
+    <a class="credit" href="https://shlomit-home.com" target="_blank" rel="noopener">שלומית. בונה את הבית שלך באינטרנט.</a>
+  </div>
+</footer>
+
+<script>
+{const m=document.getElementById('gmap');if(m&&window.top===window.self){const f=document.createElement('iframe');f.src=m.dataset.embed.replace(/&amp;/g,'&');f.title='מפה: דיאנה רום, אודם 10, עדי';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';m.prepend(f);m.classList.add('live')}}
+</script>
+</body>
+</html>

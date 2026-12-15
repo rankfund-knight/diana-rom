@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דיאנה רום | פתיחה, אלגנטי ג: מרקמים</title>
+<style>
+  :root{--ivory:#F5F1EB;--plum:#2E1A26;--mauve:#9C6E82;--ink:#2A2125;--line:rgba(46,26,38,.16)}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Assistant,'Noto Sans Hebrew',sans-serif;color:var(--ink);background:var(--ivory)}
+  .serif{font-family:'Frank Ruhl Libre','Frank Ruehl CLM','Frank Ruhl Hofshi',serif}
+  .grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .22 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+  header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px 56px;border-bottom:1px solid var(--line)}
+  header nav{display:flex;gap:34px;font-size:12.5px;letter-spacing:.16em}
+  header nav:last-child{justify-content:flex-end}
+  header a{color:var(--plum);text-decoration:none}
+  header img{height:40px}
+  .intro{text-align:center;padding:52px 0 40px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--mauve)}
+  .display{font-weight:300;font-size:60px;line-height:1.1;color:var(--plum);margin-top:14px}
+  h1.seo{font-weight:400;font-size:14px;letter-spacing:.2em;color:var(--mauve);margin-top:14px}
+  .sub{font-size:17px;font-weight:300;line-height:1.7;color:#4b3d44;margin:16px auto 0;max-width:60ch}
+  .ctas{display:flex;gap:30px;justify-content:center;align-items:center;margin-top:28px}
+  .btn{background:var(--plum);color:var(--ivory);text-decoration:none;font-size:13px;letter-spacing:.14em;padding:15px 32px}
+  .link{color:var(--plum);text-decoration:none;font-size:13px;letter-spacing:.14em;border-bottom:1px solid var(--plum);padding-bottom:4px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 8px}
+  .tile{position:relative;height:calc(100vh - 440px);min-height:380px;overflow:hidden;text-decoration:none}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+  .tile:hover img{transform:scale(1.03)}
+  .tile span{position:absolute;inset:auto 0 50% 0;transform:translateY(50%);text-align:center;color:var(--plum);font-size:15px;letter-spacing:.26em;text-shadow:0 0 18px rgba(245,241,235,.9)}
+  .tile small{display:block;font-size:11px;letter-spacing:.2em;margin-top:6px;opacity:.75}
+</style>
+</head>
+<body class="grain">
+  <header>
+    <nav><a href="#">טיפולים</a><a href="#">הצוות</a><a href="#">לפני ואחרי</a></nav>
+    <img src="נכסים/logo-crop.png" alt="דיאנה רום, בית של יופי">
+    <nav><a href="#">שאלות נפוצות</a><a href="#">איך מגיעים</a><a href="#">וואטסאפ</a></nav>
+  </header>
+  <section class="intro">
+    <p class="eyebrow">מאז 1994</p>
+    <p class="display serif">ידע של שלושה דורות.</p>
+    <h1 class="seo">קוסמטיקה טיפולית בעדי, עמק יזרעאל</h1>
+    <p class="sub">חמש נשים ממשפחה אחת, מכשור מתקדם ומותגים מקצועיים. טיפול פנים לפי השלב שבו העור שלך נמצא.</p>
+    <div class="ctas"><a class="btn" href="#">לקביעת תור בוואטסאפ</a><a class="link" href="#">מה מתאים לי ←</a></div>
+  </section>
+  <section class="tiles">
+    <a class="tile" href="#"><img src="נכסים/tile1.jpg" alt=""><span>נוער וחיילים<small>ניקוי ואקנה</small></span></a>
+    <a class="tile" href="#"><img src="נכסים/tile2.jpg" alt=""><span>BEFORE AGING<small dir="ltr">25–30</small></span></a>
+    <a class="tile" href="#"><img src="נכסים/tile3.jpg" alt=""><span>AGING TIME<small dir="ltr">30–40</small></span></a>
+    <a class="tile" href="#"><img src="נכסים/tile4.jpg" alt=""><span>LET'S GLOW<small>40 ומעלה</small></span></a>
+  </section>
+</body>
+</html>

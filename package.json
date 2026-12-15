@@ -1,0 +1,14 @@
+{
+  "name": "diana-rom-site",
+  "private": true,
+  "description": "Diana Rom - static site (Cloudflare Pages). Built from src/ by src/_build_package.py.",
+  "scripts": {
+    "build": "OUTDIR=dist python3 -I -X utf8 src/_build_package.py",
+    "build:prod": "PROD=1 OUTDIR=dist-prod python3 -I -X utf8 src/_build_package.py",
+    "dev": "npm run build && wrangler pages dev dist --port 8788",
+    "preview:prod": "npm run build:prod && wrangler pages dev dist-prod --port 8789"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

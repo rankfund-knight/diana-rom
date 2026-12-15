@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דיאנה רום | חלק 2: מה העור שלך מספר (שזיף)</title>
+<style>
+body{--plum:#2B1823;--plum2:#341D2A;--cream:#EFE6DC;--mauve:#E7B9CC;--line:rgba(239,230,220,.24)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Assistant,'Noto Sans Hebrew',sans-serif;background:var(--plum);color:var(--cream)}
+.serif{font-family:'Frank Ruhl Libre','Frank Ruehl CLM','Frank Ruhl Hofshi',serif}
+.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.quiz{position:relative;overflow:hidden;padding:104px 64px 110px;text-align:center;background-color:var(--plum2);background-image:radial-gradient(ellipse at 18% 8%,rgba(231,185,204,.16),transparent 50%),radial-gradient(ellipse at 86% 92%,rgba(199,155,174,.13),transparent 55%)}
+.quiz>div{max-width:1080px;margin:0 auto}
+.eyebrow{font-size:15px;letter-spacing:.14em;color:var(--mauve)}
+h2{font-weight:300;font-size:52px;line-height:1.1;margin-top:16px}
+.lead{font-size:19px;font-weight:300;line-height:1.7;opacity:.9;margin:18px auto 0;max-width:56ch}
+.prog{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin-top:40px}
+.prog li{font-size:14.5px;letter-spacing:.04em;padding:8px 16px;border:1px solid rgba(239,230,220,.2);border-radius:40px;opacity:.6;transition:.3s}
+.prog li.on{border-color:var(--mauve);background:rgba(231,185,204,.14);opacity:1}
+.prog li.done{border-color:rgba(231,185,204,.45);opacity:.85}
+.q{margin-top:44px}
+.q[hidden],.result[hidden]{display:none}
+.qh{font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-weight:400;font-size:32px;line-height:1.25}
+.qs{font-size:16.5px;opacity:.75;margin-top:8px}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 24px;margin:36px auto 0;max-width:980px}
+.opts button{--d:7s;--y:-9px;position:relative;width:178px;height:178px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:inherit;color:var(--cream);background:radial-gradient(circle at 32% 28%,rgba(239,230,220,.16),rgba(231,185,204,.06) 62%);border:1px solid rgba(231,185,204,.45);border-radius:53% 47% 51% 49%/49% 52% 48% 51%;cursor:pointer;animation:bob var(--d) ease-in-out infinite;transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+.opts button:nth-child(2){--d:8.5s;--y:8px;width:196px;height:196px;background:radial-gradient(circle at 32% 28%,rgba(231,185,204,.32),rgba(199,155,174,.10) 66%)}
+.opts button:nth-child(3){--d:6.4s;--y:-7px;width:164px;height:164px}
+.opts button:nth-child(4){--d:9.2s;--y:10px;width:190px;height:190px;background:radial-gradient(circle at 32% 28%,rgba(138,95,114,.6),rgba(52,29,42,.45) 70%)}
+.opts button:nth-child(5){--d:7.6s;--y:-10px;width:172px;height:172px;background:radial-gradient(circle at 32% 28%,rgba(231,185,204,.32),rgba(199,155,174,.10) 66%)}
+.opts button:nth-child(6){--d:8s;--y:7px;width:184px;height:184px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--y))}}
+.opts button b{font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-weight:400;font-size:20px;line-height:1.2}
+.opts button small{font-size:13.5px;opacity:.8;margin-top:6px;line-height:1.35}
+.opts button:hover{border-color:var(--cream);box-shadow:0 0 0 7px rgba(231,185,204,.10);animation-play-state:paused}
+.opts button[aria-pressed="true"]{background:var(--cream);color:var(--plum);border-color:var(--cream)}
+.opts.ages button b{font-size:23px}
+.opts button.hit{animation:pop .5s ease-out}
+.opts button.hit::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--mauve);animation:ring .6s ease-out forwards;pointer-events:none}
+.opts button[aria-pressed="true"]::before{content:"✓";position:absolute;top:14%;font-size:18px;font-weight:700;color:var(--plum)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(.9)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes ring{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
+.back{font:inherit;font-size:16px;background:none;border:0;color:var(--mauve);cursor:pointer;margin-top:30px;padding:8px 0;border-bottom:1px solid currentColor}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.fade{animation:skIn .5s ease-out}
+@keyframes skIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.result{position:relative;text-align:right;margin:44px auto 0;max-width:940px;padding:50px 54px 46px;background:linear-gradient(160deg,#432836 0%,#2B1823 72%);border:1px solid rgba(231,185,204,.35);color:var(--cream)}
+.result::before{content:"";position:absolute;inset:10px;border:1px solid rgba(239,230,220,.08);pointer-events:none}
+.result .tag{font-size:19px;font-weight:600;letter-spacing:.06em;color:var(--mauve)}
+.result h3{font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-weight:300;font-size:54px;line-height:1.1;margin-top:10px}
+.result .for{display:inline-block;margin-top:16px;font-size:17px;padding:6px 16px;border-radius:30px;background:rgba(231,185,204,.14);color:var(--mauve)}
+.result .why{font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-size:23px;line-height:1.75;color:rgba(239,230,220,.92);margin-top:24px;max-width:64ch}
+.result h4{font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-size:28px;font-weight:400;color:var(--cream);margin-top:40px}
+.result ol{list-style:none;padding:0;margin-top:14px;counter-reset:t;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.result li{counter-increment:t;padding:22px 20px 20px;background:rgba(239,230,220,.05);border:1px solid rgba(239,230,220,.12);font-size:18px;line-height:1.6}
+.result li::before{content:counter(t);display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-bottom:12px;border:1px solid var(--mauve);border-radius:52% 48% 50% 47%;font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-size:17px;color:var(--mauve)}
+.result .ctas{display:flex;gap:14px 26px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.btn{background:var(--cream);color:var(--plum);text-decoration:none;font-size:16px;font-weight:700;padding:16px 28px}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(239,230,220,.55);font-weight:400}
+.btn.ghost:hover{background:rgba(239,230,220,.08)}
+.again{font:inherit;background:none;border:0;border-bottom:1px solid var(--mauve);color:var(--mauve);font-size:16px;padding:0 0 4px;cursor:pointer}
+.fine{font-size:15px;opacity:.65;margin-top:30px}
+@media (prefers-reduced-motion:reduce){.fade,.opts button,.opts button.hit,.opts button.hit::after{animation:none}}
+@media (max-width:980px){.quiz{padding:72px 16px 64px}
+h2{font-size:38px}
+.lead{font-size:17.5px}
+.qh{font-size:26px}
+.opts{gap:10px 10px}
+.opts button,.opts button:nth-child(n){width:138px;height:138px;padding:10px}
+.opts button:nth-child(2n){margin-top:22px}
+.opts button b{font-size:17px}
+.opts button small{font-size:12.5px}
+.result{padding:32px 22px}
+.result h3{font-size:34px}
+.result .why{font-size:20px}
+.result h4{font-size:24px}
+.result ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="quiz grain" aria-labelledby="q-h">
+  <div>
+    <p class="eyebrow">איזה טיפול מתאים לי?</p>
+    <h2 id="q-h" class="serif">שתי שאלות, והמלצה שמתאימה לעור שלך</h2>
+    <p class="lead">ספרי לנו מה מציק לך בעור ובאיזה גיל את. נגיד לך איזה טיפול שלנו מתאים, נסביר בקצרה מה קורה בעור, וניתן כמה טיפים שאפשר להתחיל כבר בבית.</p>
+    <ol class="prog" aria-label="התקדמות"><li class="on">1 · מה מציק לך</li><li>2 · הגיל שלך</li><li>3 · ההמלצה</li></ol>
+
+    <div class="q" id="q1">
+      <h3 class="qh">מה הכי מציק לך בעור?</h3>
+      <p class="qs">בחרי את מה שהכי מפריע לך היום.</p>
+      <div class="opts" id="o1"></div>
+    </div>
+
+    <div class="q" id="q2" hidden>
+      <h3 class="qh">ובאיזה גיל את?</h3>
+      <p class="qs">העור צריך דברים שונים בכל שלב בחיים.</p>
+      <div class="opts ages" id="o2">
+        <button type="button" aria-pressed="false" data-v="teen"><b>נוער וחיילים</b></button>
+        <button type="button" aria-pressed="false" data-v="25"><b dir="ltr">25–30</b></button>
+        <button type="button" aria-pressed="false" data-v="30"><b dir="ltr">30–40</b></button>
+        <button type="button" aria-pressed="false" data-v="40"><b>40 ומעלה</b></button>
+      </div>
+      <button type="button" class="back" id="back">→ חזרה לשאלה הקודמת</button>
+    </div>
+
+    <article class="result" id="res" aria-live="polite" hidden>
+      <p class="tag">הטיפול שמתאים לך</p>
+      <h3 class="serif" id="rTitle"></h3>
+      <p class="for" id="rFor"></p>
+      <p class="why" id="rWhy"></p>
+      <h4>מה אפשר לעשות כבר בבית</h4>
+      <ol id="rTips"></ol>
+      <div class="ctas">
+        <a class="btn" id="rGo" href="#">לפרטים על הטיפול ←</a>
+        <a class="btn ghost" id="rWa" href="https://wa.me/972524339725" target="_blank" rel="noopener">לשאול בוואטסאפ</a>
+        <button type="button" class="again" id="again">להתחיל מחדש</button>
+      </div>
+    </article>
+    <p class="fine">זו המלצה כללית. בפגישה הראשונה נבדוק את העור שלך ונתאים את הטיפול בדיוק.</p>
+  </div>
+</section>
+<script>
+(function(){
+  const L=t=>'<bdi dir="ltr">'+t+'</bdi>';
+  /* כל בעיה: [כותרת, הסבר קצר, תיאור למטה בכפתור, 3 טיפים לבית, קטגוריה לטבלת ההתאמות] */
+  const Z={
+    acne:['פצעונים ושומניות','פצעונים, ראשים שחורים, נקבוביות','אקנה מתחיל בזקיק השערה: בלוטת החלב מפרישה יותר סבום, תאי קרנית שלא התקלפו סותמים את פתח הזקיק, והחיידק C. acnes מתרבה בו ויוצר דלקת. הורמונים אנדרוגניים מגבירים את הפרשת הסבום, ולכן אקנה מופיע בגיל ההתבגרות ומתלקח גם לפני מחזור.',['לא לסחוט: הלחץ דוחף את הדלקת לעומק הזקיק ומגדיל את הסיכוי לכתם או לצלקת','ניקוי עדין פעמיים ביום, ולחות קלה שלא סותמת נקבוביות (לא קומדוגנית)','לתת לשגרה חדשה שישה עד שמונה שבועות לפני ששופטים אותה'],'acne'],
+    spots:['כתמים ופיגמנטציה','כתמי שמש, כתמי הריון, גוון לא אחיד','פיגמנטציה היא ייצור יתר של מלנין. קרינת UV ואור נראה מפעילים את המלנוציטים, ושינויים הורמונליים (הריון, גלולות) יכולים לעורר מלזמה, שמחמירה גם מחום. כתם שנשאר אחרי פצעון או גירוי הוא פיגמנטציה פוסט-דלקתית, והוא עמוק יותר ככל שהדלקת הייתה חזקה.',['קרם הגנה רחב טווח, SPF 30 ומעלה, כל יום בשנה, ולחדש כל שעתיים כשנמצאים בחוץ','במלזמה עדיף קרם הגנה עם גוון: הפיגמנט בו חוסם גם אור נראה','לא לגרד ולא לסחוט: כל דלקת בעור יכולה להשאיר כתם'],'spots'],
+    lines:['קמטים וקווי הבעה','מצח, סביב העיניים, בין הגבות','קמטי הבעה נוצרים מכיווץ חוזר של שרירי הפנים, במצח, בין הגבות וסביב העיניים. עם השנים הפיברובלסטים בדרמיס מייצרים פחות קולגן ואלסטין, העור מאבד גמישות, והקו שהופיע רק בתנועה נשאר גם במנוחה. קרינת UV מאיצה את פירוק הקולגן, ולכן השמש היא גורם מרכזי בהזדקנות העור.',['קרם הגנה, SPF 30 ומעלה, כל יום','בערב, סרום עם רכיב פעיל כמו רטינול או פפטידים, בהתאמה אישית ובהדרגה','משקפי שמש, כדי להפחית את הכיווץ החוזר סביב העיניים'],'wrinkles'],
+    sag:['רפיון ואיבוד מיצוק','קו הלסת, הצוואר, הלחיים','רפיון הוא ירידה בתמיכה של העור והרקמות שמתחתיו: פחות קולגן ואלסטין בדרמיס, ושינויים בשכבת השומן ובמבנה העצם שמתחת. בגיל המעבר, עם הירידה באסטרוגן, העור מאבד קולגן מהר יותר. קרינת UV, עישון ושינויים מהירים במשקל מאיצים את התהליך.',['קרם הגנה כל יום, גם על קו הלסת, הצוואר והמחשוף','שגרת הטיפוח ממשיכה לצוואר ולמחשוף, שהעור בהם דק יותר מבפנים','להרים את המסך לגובה העיניים: כיפוף ממושך של הצוואר מעמיק את הקווים האופקיים בו'],'wrinkles'],
+    dull:['עור יבש, עייף ואפור','קילוף, חוסר ברק, מרקם לא חלק','שכבת הקרנית מתחדשת בערך כל ארבעה שבועות, ועם הגיל המחזור מתארך. תאים מתים מצטברים על פני העור ומפזרים את האור בצורה לא אחידה, ולכן העור נראה עמום. במקביל יורדת כמות השומנים הטבעיים במחסום העור, כמו סרמידים, והעור מאבד יותר לחות.',['קרם לחות על עור שעוד לח, עם רכיבים כמו חומצה היאלורונית וסרמידים','פילינג עדין לבית, עם חומצות פירות בריכוז נמוך, עד פעמיים בשבוע','בלי מים חמים ובלי סבונים בסיסיים, שמפרקים את השומנים של מחסום העור'],'dry'],
+    red:['רגישות ואדמומיות','עור שמגיב, צורב או מאדים','ברוב המקרים עור רגיש הוא עור שמחסום ההגנה שלו נפגע: שכבת השומנים בין תאי הקרנית נחלשת, חומרים חודרים בקלות, והעור מגיב באדמומיות, בצריבה או בעקצוץ. אדמומיות קבועה עם נימים נראים יכולה להעיד על רוזציאה, ואותה כדאי שנבדוק בקליניקה.',['תכשירים בלי בישום ובלי אלכוהול, עם רכיבים מרגיעים כמו סרמידים או ניאצינמיד','מים פושרים, וייבוש בטפיחה ולא בשפשוף','מוצר חדש בודקים קודם על אזור קטן, יומיים-שלושה'],'dry']
+  };
+  /* טבלת ההתאמות שאושרה (12.12.2026) */
+  const T={
+    teenAcne:['טיפולי אקנה לנוער','דף-טיפול-אקנה-נוער-שזיף.html'],
+    peel:['פילינג','דף-טיפול-פילינג-שזיף.html'],
+    peelSpots:['פילינג והבהרה','דף-טיפול-פילינג-שזיף.html'],
+    aging:[L('AGING TIME'),'דף-טיפול-aging-time-שזיף.html'],
+    glow:[L("LET'S GLOW"),'דף-טיפול-lets-glow-שזיף.html'],
+    before:[L('BEFORE AGING'),'דף-טיפול-before-aging-שזיף.html'],
+    derma:['דרמה פן ואקסוזומים','דף-טיפול-דרמה-פן-שזיף.html'],
+    rf:['RF ב-'+L('Divine PRO'),'דף-טיפול-rf-שזיף.html'],
+    geneo:[L('Geneo+'),'דף-טיפול-geneo-שזיף.html'],
+    pdrn:[L('PDRN')+', '+L('Skin Longevity'),'דף-טיפול-pdrn-שזיף.html'],
+    teenLines:['טיפולי הנוער','דף-טיפול-אקנה-נוער-שזיף.html']
+  };
+  const M={
+    teen:{acne:'teenAcne',spots:'teenAcne',wrinkles:'teenLines',dry:'teenAcne'},
+    '25':{acne:'peel',spots:'peelSpots',wrinkles:'before',dry:'geneo'},
+    '30':{acne:'peel',spots:'aging',wrinkles:'derma',dry:'geneo'},
+    '40':{acne:'peel',spots:'glow',wrinkles:'rf',dry:'pdrn'}
+  };
+  const $=id=>document.getElementById(id);
+  const q1=$('q1'),q2=$('q2'),o1=$('o1'),o2=$('o2'),res=$('res'),prog=[...document.querySelectorAll('#p2 .prog li')];
+  let c=null;
+  o1.innerHTML=Object.entries(Z).map(([k,v])=>'<button type="button" aria-pressed="false" data-v="'+k+'"><b>'+v[0]+'</b><small>'+v[1]+'</small></button>').join('');
+  const show=el=>{el.hidden=false;el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade');};
+  const press=(box,b)=>{box.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('hit')});void b.offsetWidth;b.classList.add('hit')};
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,later=f=>setTimeout(f,RM?0:520);
+  const step=n=>prog.forEach((li,i)=>{li.className=i<n?'done':i===n?'on':''});
+  o1.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    c=b.dataset.v;press(o1,b);
+    later(()=>{q1.hidden=true;res.hidden=true;show(q2);step(1);q2.querySelector('button').focus({preventScroll:true});});
+  });
+  $('back').addEventListener('click',()=>{q2.hidden=true;res.hidden=true;show(q1);step(0);});
+  o2.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    press(o2,b);
+    later(()=>{
+    const z=Z[c],key=M[b.dataset.v][z[4]],t=T[key];
+    $('rTitle').innerHTML=key==='teenLines'?'בגיל הזה, אין צורך לטפל בזה':t[0];
+    $('rFor').textContent='בשבילך: '+z[0]+', '+b.textContent.trim();
+    $('rWhy').innerHTML=z[2].replace(/([^A-Z][.!?])\s+(?=\S)/g,'$1<br>');
+    $('rTips').innerHTML=z[3].map(x=>'<li>'+x.replace(/([^A-Z][.!?])\s+(?=\S)/g,'$1<br>')+'</li>').join('');
+    $('rGo').href=t[1];$('rGo').firstChild.textContent=key==='teenLines'?'לטיפולי הנוער ←':'לפרטים על הטיפול ←';
+    $('rWa').href='https://wa.me/972524339725?text='+encodeURIComponent('היי, מילאתי באתר "איזה טיפול מתאים לי": '+z[0]+', '+b.textContent.trim()+'. אשמח לשאול.');
+    q2.hidden=true;show(res);step(2);
+    res.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  $('again').addEventListener('click',()=>{
+    c=null;[o1,o2].forEach(o=>o.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false')));
+    res.hidden=true;q2.hidden=true;show(q1);step(0);o1.querySelector('button').focus();
+  });
+})();
+</script>
+</body>
+</html>
