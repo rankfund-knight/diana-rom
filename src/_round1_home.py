@@ -186,25 +186,25 @@ h = h.replace(m.group(0), '<div class="tlcol">\n      <details class="tl-d"><sum
 # ------------------------------------------------------------------ CSS
 CSS = r'''
 /* ===== סבב עיצוב 1 (15.12.2026) ===== */
-:root{--ap:#CEAAA0;--apl:#F5EAE6;--pu:#5E3550}
+:root{--ap:var(--c-mauve);--apl:var(--c-ivory);--pu:var(--c-plum)}
 /* 1. פתיחה: כותרת בולטת, לוגו גדול, החלפה רכה כל 4 שניות, כפתור עצירה בלבד */
 #p1 .photo{width:54%}
 #p1 .photo img{transition:opacity 1.4s ease}
 #p1 .photo img.on{animation:none}
-#p1 header::before{content:"";position:absolute;inset:0 0 -50px;background:linear-gradient(to bottom,rgba(33,18,27,.6),rgba(33,18,27,0));z-index:-1;pointer-events:none}
+#p1 header::before{content:"";position:absolute;inset:0 0 -50px;background:linear-gradient(to bottom,rgba(var(--c-deep-rgb),.6),rgba(var(--c-deep-rgb),0));z-index:-1;pointer-events:none}
 #p1 header{padding-top:24px}
-#p1 header img{height:96px;filter:drop-shadow(0 2px 12px rgba(20,8,14,.5))}
+#p1 header img{height:96px;filter:drop-shadow(0 2px 12px rgba(var(--c-deep-2-rgb),.5))}
 #p1 .copy{width:640px;z-index:4}
-#p1 .copy::before{content:"";position:absolute;inset:-80px -80px -80px -170px;background:radial-gradient(ellipse at 52% 50%,rgba(43,24,35,.94) 0,rgba(43,24,35,.8) 46%,rgba(43,24,35,0) 74%);z-index:-1;pointer-events:none}
-#p1 .eyebrow{font-size:18px;color:#F2CFDC}
-#p1 .display{font-size:clamp(46px,5vw,78px);line-height:1.04;font-weight:500;text-shadow:0 2px 26px rgba(15,6,11,.7),0 1px 3px rgba(15,6,11,.6)}
-#p1 .display i{color:#F6D6E2;font-weight:600}
+#p1 .copy::before{content:"";position:absolute;inset:-80px -80px -80px -170px;background:radial-gradient(ellipse at 52% 50%,rgba(var(--c-plum-rgb),.94) 0,rgba(var(--c-plum-rgb),.8) 46%,rgba(var(--c-plum-rgb),0) 74%);z-index:-1;pointer-events:none}
+#p1 .eyebrow{font-size:18px;color:var(--c-mauve-hi)}
+#p1 .display{font-size:clamp(46px,5vw,78px);line-height:1.04;font-weight:500;text-shadow:0 2px 26px rgba(var(--c-deep-2-rgb),.7),0 1px 3px rgba(var(--c-deep-2-rgb),.6)}
+#p1 .display i{color:var(--c-mauve-hi);font-weight:600}
 #p1 .sub{font-size:22px;max-width:42ch}
-#p1 .photo .pp{position:absolute;z-index:4;left:22px;bottom:26px;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(239,230,220,.7);background:rgba(43,24,35,.6);cursor:pointer;display:block;backdrop-filter:blur(4px)}
-#p1 .photo .pp svg{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;fill:#EFE6DC}
+#p1 .photo .pp{position:absolute;z-index:4;left:22px;bottom:26px;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(var(--c-cream-rgb),.7);background:rgba(var(--c-plum-rgb),.6);cursor:pointer;display:block;backdrop-filter:blur(4px)}
+#p1 .photo .pp svg{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;fill:var(--c-cream)}
 #p1 .photo .pp .b{display:none}#p1 .photo .pp.is-p .a{display:none}#p1 .photo .pp.is-p .b{display:inline}
-#p1 .photo .pp:hover{background:rgba(43,24,35,.85)}
-#p1 .photo .pp:focus-visible{outline:2px solid #E7B9CC;outline-offset:3px}
+#p1 .photo .pp:hover{background:rgba(var(--c-plum-rgb),.85)}
+#p1 .photo .pp:focus-visible{outline:2px solid var(--c-mauve);outline-offset:3px}
 @media (max-width:980px){
 #p1 .photo{width:100%}
 #p1 header img{height:62px}
@@ -220,7 +220,7 @@ CSS = r'''
 #p2 h2::after{margin-inline:auto}
 
 /* 5. "קראי עוד": שפה אחידה */
-.rm{--rmc:#5E3550;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;background:none;border:0;color:var(--rmc);font:inherit;font-size:20px;font-weight:700;line-height:1.3;cursor:pointer;text-align:right}
+.rm{--rmc:var(--c-plum);display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;background:none;border:0;color:var(--rmc);font:inherit;font-size:20px;font-weight:700;line-height:1.3;cursor:pointer;text-align:right}
 .rm .rm-t{border-bottom:2px solid currentColor;padding-bottom:3px}
 .rm .rm-i{position:relative;flex:none;width:34px;height:34px;border:2px solid currentColor;border-radius:50%}
 .rm .rm-i::before,.rm .rm-i::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
@@ -229,7 +229,7 @@ CSS = r'''
 .rm[aria-expanded="true"] .rm-i::after{display:none}
 .rm:hover .rm-t{border-bottom-width:3px}
 .rm:focus-visible{outline:2px solid var(--rmc);outline-offset:4px}
-#p4 .rm,#p2 .rm{--rmc:#E7B9CC}
+#p4 .rm,#p2 .rm{--rmc:var(--c-mauve)}
 .collapsed.rest,.how-more.collapsed,.rv-b.collapsed{display:none}
 
 /* 6. כותרות גדולות והיררכיה */
@@ -273,46 +273,46 @@ CSS = r'''
 #p2 .qprog{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:38px}
 #p2 .qp-t{font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--ap)}
 #p2 .qp-bar{display:flex;gap:8px}
-#p2 .qp-bar i{display:block;width:64px;height:3px;background:rgba(239,230,220,.25)}
+#p2 .qp-bar i{display:block;width:64px;height:3px;background:rgba(var(--c-cream-rgb),.25)}
 #p2 .qp-bar i.on{background:var(--ap)}
 #p2 fieldset{border:0;padding:0;margin:0;min-width:0}
 #p2 legend{display:block;width:100%;padding:0;text-align:center}
 #p2 .q{margin-top:40px}
 #p2 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px auto 0;max-width:980px;text-align:right}
 #p2 .opts.ages{grid-template-columns:repeat(4,minmax(0,1fr))}
-#p2 .opt{position:relative;display:flex;align-items:flex-start;gap:16px;padding:24px 22px;min-height:118px;background:rgba(245,234,230,.05);border:1px solid rgba(206,170,160,.6);cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;animation:none}
-#p2 .opt:hover{border-color:#F5EAE6;background:rgba(245,234,230,.1)}
+#p2 .opt{position:relative;display:flex;align-items:flex-start;gap:16px;padding:24px 22px;min-height:118px;background:rgba(var(--c-ivory-rgb),.05);border:1px solid rgba(var(--c-mauve-rgb),.6);cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .25s;animation:none}
+#p2 .opt:hover{border-color:var(--c-ivory);background:rgba(var(--c-ivory-rgb),.1)}
 #p2 .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 #p2 .opt .cb{position:relative;flex:none;width:28px;height:28px;margin-top:3px;border:2px solid var(--ap);transition:background .2s,border-color .2s}
 #p2 .ages .opt .cb{border-radius:50%}
-#p2 .opt .cb::after{content:"";position:absolute;left:50%;top:44%;width:13px;height:7px;border:solid #2B1823;border-width:0 0 3px 3px;transform:translate(-50%,-50%) rotate(-45deg) scale(0);transition:transform .2s}
+#p2 .opt .cb::after{content:"";position:absolute;left:50%;top:44%;width:13px;height:7px;border:solid var(--c-plum);border-width:0 0 3px 3px;transform:translate(-50%,-50%) rotate(-45deg) scale(0);transition:transform .2s}
 #p2 .opt .tx{display:flex;flex-direction:column;gap:5px}
 #p2 .opt b{font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-weight:500;font-size:23px;line-height:1.2}
 #p2 .opt small{font-size:15.5px;line-height:1.45;opacity:.85}
-#p2 .opt.sel{background:#F5EAE6;color:#2B1823;border-color:#F5EAE6;box-shadow:0 0 0 4px rgba(206,170,160,.5)}
-#p2 .opt.sel .cb{background:#2B1823;border-color:#2B1823}
-#p2 .opt.sel .cb::after{border-color:#F5EAE6;transform:translate(-50%,-50%) rotate(-45deg) scale(1)}
-#p2 .opt:focus-within{outline:2px solid #E7B9CC;outline-offset:3px}
+#p2 .opt.sel{background:var(--c-ivory);color:var(--c-plum);border-color:var(--c-ivory);box-shadow:0 0 0 4px rgba(var(--c-mauve-rgb),.5)}
+#p2 .opt.sel .cb{background:var(--c-plum);border-color:var(--c-plum)}
+#p2 .opt.sel .cb::after{border-color:var(--c-ivory);transform:translate(-50%,-50%) rotate(-45deg) scale(1)}
+#p2 .opt:focus-within{outline:2px solid var(--c-mauve);outline-offset:3px}
 #p2 .qnav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:980px;margin:30px auto 0;flex-wrap:wrap}
 #p2 .qsel{font-size:16.5px;color:var(--ap);min-height:1em}
-#p2 .qbtn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px;border:0;background:var(--ap);color:#2B1823;font:inherit;font-size:18px;font-weight:700;cursor:pointer;margin-inline-start:auto;transition:background .25s,opacity .25s}
+#p2 .qbtn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 30px;border:0;background:var(--ap);color:var(--c-plum);font:inherit;font-size:18px;font-weight:700;cursor:pointer;margin-inline-start:auto;transition:background .25s,opacity .25s}
 #p2 .qbtn svg{width:20px;height:20px}
-#p2 .qbtn:hover:not(:disabled){background:#F5EAE6}
+#p2 .qbtn:hover:not(:disabled){background:var(--c-ivory)}
 #p2 .qbtn:disabled{opacity:.38;cursor:not-allowed}
-#p2 .qback{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 4px;background:none;border:0;color:#E7B9CC;font:inherit;font-size:18px;font-weight:600;cursor:pointer;border-bottom:0}
+#p2 .qback{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 4px;background:none;border:0;color:var(--c-mauve);font:inherit;font-size:18px;font-weight:600;cursor:pointer;border-bottom:0}
 #p2 .qback svg{width:20px;height:20px}
-#p2 .qback:hover{color:#F5EAE6}
+#p2 .qback:hover{color:var(--c-ivory)}
 #p2 .result .tag{color:var(--ap)}
-#p2 .result .for{border-radius:0;background:rgba(206,170,160,.18);color:#F5EAE6;font-size:17px}
+#p2 .result .for{border-radius:0;background:rgba(var(--c-mauve-rgb),.18);color:var(--c-ivory);font-size:17px}
 #p2 .result .why{font-size:22px;margin-top:20px}
 #p2 .result .rmore{margin-top:8px}
-#p2 .result .sec{margin-top:22px;padding:16px 20px;border-right:3px solid var(--ap);background:rgba(245,234,230,.06);font-size:18px;line-height:1.6}
-#p2 .result .sec a{color:#F6D6E2;font-weight:700;border-bottom:1px solid currentColor}
+#p2 .result .sec{margin-top:22px;padding:16px 20px;border-right:3px solid var(--ap);background:rgba(var(--c-ivory-rgb),.06);font-size:18px;line-height:1.6}
+#p2 .result .sec a{color:var(--c-mauve-hi);font-weight:700;border-bottom:1px solid currentColor}
 #p2 .result h4{font-size:26px}
 #p2 .result ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 #p2 .result li::before{border-radius:50%;border-color:var(--ap);color:var(--ap)}
 #p2 .btn{padding:17px 28px}
-#p2 .result .ctas .btn:first-child{background:var(--ap);color:#2B1823}
+#p2 .result .ctas .btn:first-child{background:var(--ap);color:var(--c-plum)}
 #p2 .fine{font-size:16px}
 @media (max-width:980px){
 #p2 .opts,#p2 .opts.ages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -357,13 +357,13 @@ CSS = r'''
 #p5 .hlong{grid-template-columns:1fr}}
 
 /* 8. לפני ואחרי: בקרת מעבר בין מטופלות, נפרדת מהשוואת התמונות */
-#p5 .ba-ctl{display:flex;flex-direction:column;align-items:center;gap:14px;margin:30px auto 0;padding:22px 20px 24px;max-width:660px;background:var(--apl);border:1px solid rgba(206,170,160,.7)}
+#p5 .ba-ctl{display:flex;flex-direction:column;align-items:center;gap:14px;margin:30px auto 0;padding:22px 20px 24px;max-width:660px;background:var(--apl);border:1px solid rgba(var(--c-mauve-rgb),.7)}
 #p5 .ba-ctl .lab{font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--pu)}
 #p5 .ba-row{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
-#p5 .ba-row .arr{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;min-width:54px;padding:0 24px;border:0;border-radius:54px;background:var(--pu);color:#F5EAE6;font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:background .25s}
-#p5 .ba-row .arr:hover{background:#43233A}
+#p5 .ba-row .arr{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;min-width:54px;padding:0 24px;border:0;border-radius:54px;background:var(--pu);color:var(--c-ivory);font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:background .25s}
+#p5 .ba-row .arr:hover{background:var(--c-plum-2)}
 #p5 .ba-row .arr svg{width:20px;height:20px;flex:none}
-#p5 .ba-row .arr:focus-visible{outline:3px solid #2B1823;outline-offset:3px}
+#p5 .ba-row .arr:focus-visible{outline:3px solid var(--c-plum);outline-offset:3px}
 #p5 .ba-info{min-width:150px;text-align:center;display:flex;flex-direction:column;gap:2px}
 #p5 .ba-info .count{font-family:'Frank Ruhl Libre','Frank Ruehl CLM',serif;font-size:28px;color:var(--plum)}
 #p5 .ba-info .ba-case{font-size:15px;color:var(--ink)}
@@ -372,12 +372,12 @@ CSS = r'''
 
 /* 9. ביקורות: רקע ורוד עתיק בהיר */
 #p6 .rev{background-color:var(--apl);background-image:none;color:var(--plum)}
-#p6 .head{border-bottom-color:rgba(94,53,80,.22)}
+#p6 .head{border-bottom-color:rgba(var(--c-plum-rgb),.22)}
 #p6 .score span,#p6 .eyebrow{color:var(--pu)}
 #p6 .all{border-bottom-color:var(--pu);color:var(--pu);font-weight:700;font-size:17px}
 #p6 .rtext{color:var(--plum)}
 #p6 .quotes{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
-#p6 .q,#p6 .q:first-child,#p6 .q:last-child{padding:30px 30px 24px;border:1px solid rgba(94,53,80,.2);background:rgba(255,255,255,.6)}
+#p6 .q,#p6 .q:first-child,#p6 .q:last-child{padding:30px 30px 24px;border:1px solid rgba(var(--c-plum-rgb),.2);background:rgba(255,255,255,.6)}
 #p6 .q .mark{color:var(--ap)}
 #p6 .q blockquote{color:var(--plum);opacity:1;font-size:20px;line-height:1.6}
 #p6 .q .rm{margin-top:10px;font-size:19px;min-height:48px}
@@ -391,16 +391,16 @@ CSS = r'''
 
 /* 10. שאלות נפוצות: פלוס גדול וסגול, כל השורה לחיצה */
 #p7b summary{min-height:72px}
-#p7b summary::after{content:"+";width:50px;height:50px;border:0;border-radius:50%;background:var(--pu);color:#F5EAE6;font-size:34px;font-weight:400;line-height:1;padding-bottom:4px}
-#p7b details[open] summary::after{content:"\2212";background:var(--pu);border:0;color:#F5EAE6;transform:none}
-#p7b summary:hover::after{background:#43233A}
+#p7b summary::after{content:"+";width:50px;height:50px;border:0;border-radius:50%;background:var(--pu);color:var(--c-ivory);font-size:34px;font-weight:400;line-height:1;padding-bottom:4px}
+#p7b details[open] summary::after{content:"\2212";background:var(--pu);border:0;color:var(--c-ivory);transform:none}
+#p7b summary:hover::after{background:var(--c-plum-2)}
 @media (max-width:980px){#p7b summary::after{width:42px;height:42px;font-size:28px}}
 
 /* 11. אופנה: "האהבה הנוספת שלנו", גלריה בלי חללים */
 #p7 .bq{padding:96px 64px;gap:48px;background:var(--ivory)}
 #p7 p.t{font-size:19px;max-width:62ch}
 #p7 .go{font-size:18px;font-weight:700;color:var(--pu);border-bottom:2px solid var(--pu);margin-top:24px}
-#p7 .pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:20px;background:var(--apl);border:1px solid rgba(206,170,160,.55)}
+#p7 .pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:20px;background:var(--apl);border:1px solid rgba(var(--c-mauve-rgb),.55)}
 #p7 .pics img{aspect-ratio:3/4}
 #p7 .pics img:first-child{grid-column:1/-1;aspect-ratio:21/9}
 @media (max-width:980px){
@@ -416,7 +416,7 @@ CSS = r'''
 #p8 .tl-d summary::-webkit-details-marker{display:none}
 #p8 .tl-d summary h3{margin:0;font-size:22px;letter-spacing:.04em;font-weight:600}
 #p8 .tl-d .pl{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--mauve)}
-#p8 .tl-d .pl::before,#p8 .tl-d .pl::after{content:"";position:absolute;left:50%;top:50%;background:#2B1823;transform:translate(-50%,-50%)}
+#p8 .tl-d .pl::before,#p8 .tl-d .pl::after{content:"";position:absolute;left:50%;top:50%;background:var(--c-plum);transform:translate(-50%,-50%)}
 #p8 .tl-d .pl::before{width:18px;height:3px}
 #p8 .tl-d .pl::after{width:3px;height:18px}
 #p8 .tl-d[open] .pl::after{display:none}
