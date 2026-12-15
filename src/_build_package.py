@@ -47,6 +47,11 @@ for n in ['treatments'] + PAGES + LEGAL:
 for n in ['og-share.jpg', 'favicon.ico', 'apple-touch-icon.png']:
     shutil.copy(D / n, OUT / n)
 
+# פלטת הצבעים: מסנכרן את בלוק ה-:root בכל דף מתוך _palette.py (מקור אמת יחיד לצבעים)
+sys.path.insert(0, str(D)); import _palette
+for f in OUT.glob('*.html'):
+    f.write_text(_palette.sync(f.read_text(encoding='utf-8')), encoding='utf-8')
+
 # קישורים פנימיים ישירות לכתובות הנקיות (בלי .html ובלי הפניות מיותרות)
 SLUGS = set(['index', 'treatments'] + PAGES + LEGAL)
 def _href(m):
@@ -113,10 +118,12 @@ if PROD:
 
 (OUT / '404.html').write_text('''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>העמוד לא נמצא | דיאנה רום, עדי</title>
 <style>@font-face{font-family:'Frank Ruhl Libre';font-weight:300 700;src:url("/%D7%A0%D7%9B%D7%A1%D7%99%D7%9D/%D7%92%D7%95%D7%A4%D7%A0%D7%99%D7%9D/frankruhl-he.woff2") format('woff2');unicode-range:U+0590-05FF}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2B1823;color:#EFE6DC;font-family:Assistant,'Noto Sans Hebrew',sans-serif;text-align:center;padding:24px}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--c-plum);color:var(--c-cream);font-family:Assistant,'Noto Sans Hebrew',sans-serif;text-align:center;padding:24px}
 h1{font-family:'Frank Ruhl Libre',serif;font-weight:300;font-size:44px;margin:0 0 14px}p{font-size:19px;line-height:1.7;margin:0 0 28px}
-a{display:inline-block;background:#EFE6DC;color:#2B1823;text-decoration:none;font-weight:700;padding:15px 30px}</style></head>
+a{display:inline-block;background:var(--c-cream);color:var(--c-plum);text-decoration:none;font-weight:700;padding:15px 30px}</style></head>
 <body><main><h1>העמוד הזה לא נמצא</h1><p>ייתכן שהקישור ישן או שהכתובת הוקלדה אחרת.</p><a href="/">לדף הבית</a></main></body></html>''', encoding='utf-8')
+
+(OUT / '404.html').write_text(_palette.sync((OUT / '404.html').read_text(encoding='utf-8')), encoding='utf-8')
 
 # בדיקות
 bad = []
