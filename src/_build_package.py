@@ -44,7 +44,7 @@ shutil.copytree(D / 'נכסים', OUT / 'נכסים', ignore=shutil.ignore_patte
 shutil.copy(D / 'דף-הבית-שזיף.html', OUT / 'index.html')
 for n in ['treatments'] + PAGES + LEGAL:
     shutil.copy(D / f'{n}.html', OUT / f'{n}.html')
-for n in ['og-share.jpg', 'favicon.ico', 'apple-touch-icon.png']:
+for n in ['og-share.jpg', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png']:
     shutil.copy(D / n, OUT / n)
 
 # פלטת הצבעים: מסנכרן את בלוק ה-:root בכל דף מתוך _palette.py (מקור אמת יחיד לצבעים)

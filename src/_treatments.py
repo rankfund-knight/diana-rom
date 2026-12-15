@@ -1297,7 +1297,7 @@ def seo(file, title, desc):
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}">\n'
             f'<meta property="og:image" content="{DOMAIN}/og-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
-            f'<link rel="icon" href="/favicon.ico" sizes="any">')
+            f'<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">')
 
 R1_KEYS = ('acne', 'before', 'aging', 'glow')   # ארבעת דפי הטיפולים שעוצבו מחדש בסבב 1
 RMJS = r'''<script>document.addEventListener('click',function(e){var b=e.target.closest('button.rm');if(!b)return;var t=document.getElementById(b.getAttribute('aria-controls'));if(!t)return;var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o?'true':'false');t.classList.toggle('collapsed',!o);var s=b.querySelector('.rm-t');if(s)s.textContent=o?(b.dataset.less||'קראי פחות'):(b.dataset.more||'קראי עוד')});</script>'''
