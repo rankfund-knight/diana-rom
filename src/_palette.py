@@ -66,6 +66,8 @@ html body #p2 .qbtn:hover:not(:disabled){background:var(--c-accent-hover)}
 html :is(body,#p1,#p2,#p3,#p4,#p5,#p6,#p7,#p7b,#p8 footer,.dark,.sq,.jump,.foot,.hero){--line:rgba(var(--c-accent-rgb),.35);--dline:rgba(var(--c-accent-rgb),.35);--ap:var(--c-accent)}
 html body #p8 .loc{--ap:var(--c-mauve)}
 html body .sq::after{border-color:rgba(var(--c-accent-rgb),.35)}
+html body #p2 .opt:not(.sel){border-color:rgba(var(--c-accent-rgb),.75)}
+html body #p2 .opt:not(.sel):hover{border-color:var(--c-accent)}
 html body :is(#p5 .ba-ctl,#p7 .pics,.back,#p2 .result,#p7b details,#faq details,#p6 .q,#p6 .head){border-color:rgba(var(--c-accent-rgb),.35)}
 html body .sq{border:1px solid var(--c-card-line)}
 html body .sq::before{display:none}
