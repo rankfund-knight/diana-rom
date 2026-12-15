@@ -62,6 +62,7 @@ UI = '''
 html body :is(#p1 .btn,#p1 .wa-btn,#p2 .btn:not(.ghost),.btn:not(.ghost),.wa-btn){background:var(--c-accent);color:#fff!important;transition:background-color .18s ease}
 html body :is(#p1 .btn,#p1 .wa-btn,#p2 .btn:not(.ghost),.btn:not(.ghost),.wa-btn,.wa-float):hover{background:var(--c-accent-hover)}
 html body :is(#p1 .btn,#p1 .wa-btn,#p2 .btn:not(.ghost),.btn:not(.ghost),.wa-btn,.wa-float):active{background:var(--c-accent-press)}
+html body #p2 .qbtn:hover:not(:disabled){background:var(--c-accent-hover)}
 html body .sq{border:1px solid var(--c-card-line)}
 html body .sq::before{display:none}
 html body .jump{border-bottom:1px solid var(--c-card-line)}
@@ -76,10 +77,10 @@ def root_css():
     ink, accent = PALETTE['ink'][0], PALETTE['plum'][0]
     for (bg, bg2), sel in LIGHT:
         css += sel + '{' + _vars({'plum': bg, 'plum-2': bg2, 'deep': bg, 'deep-2': '#FFFFFF', 'cream': ink,
-                                   'mauve': accent, 'mauve-2': accent, 'mauve-hi': accent})
+                                   'mauve': accent, 'mauve-2': accent, 'mauve-hi': accent, 'ivory': accent})
         # משתנים מקומיים שהוגדרו ברמה גבוהה יותר עוברים בירושה כערך מחושב, לכן מגדירים אותם מחדש
         css += (';--plum:var(--c-plum);--plum2:var(--c-plum-2);--deep:var(--c-deep);--cream:var(--c-cream);'
-                '--mauve:var(--c-mauve);--line:rgba(var(--c-cream-rgb),.2);--dline:rgba(var(--c-cream-rgb),.2);color:var(--c-cream)}')
+                '--mauve:var(--c-mauve);--ap:var(--c-accent);--line:rgba(var(--c-cream-rgb),.2);--dline:rgba(var(--c-cream-rgb),.2);color:var(--c-cream)}')
     return '/* palette:start */' + css + UI + '/* palette:end */'
 
 PAL_RE = re.compile(r'/\* palette:start \*/.*?/\* palette:end \*/', re.S)
