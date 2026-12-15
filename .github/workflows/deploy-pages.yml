@@ -15,6 +15,9 @@ jobs:
         with: { node-version: '22' }
       - run: npm ci
       - run: npm run build
+        env:
+          # Optional. Refreshes the Google rating badge at build time; without it the last-known values are used.
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
       # Dev previews live in their own Pages project so the live test site (diana-rom-neww) is never touched.
       # Every branch gets its own preview URL: <branch>.diana-rom-dev.pages.dev
       - name: Create the dev Pages project if missing
