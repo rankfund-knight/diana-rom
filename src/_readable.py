@@ -37,7 +37,7 @@ def _sel(items):
 
 
 CSS = ('<style id="readable">@media (max-width:600px){'
-       + _sel(_BODY_TEXT) + '{font-weight:400;opacity:1;color:var(--c-ink,#233136)}'
+       + _sel(_BODY_TEXT) + '{font-weight:400;opacity:1}'
        + _sel(_LABELS) + '{font-size:15px;letter-spacing:.02em;opacity:1}'
        # titles: the 300 weight reads thin at phone sizes; big decorative numbers stay light
        + 'html body :is(h1,h2):not(#p2 *){font-weight:400}'
