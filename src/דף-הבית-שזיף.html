@@ -601,7 +601,7 @@ footer .bottom a,footer .ft a,#p8 .ft a{display:inline-block;padding:7px 0}
 #p1 .photo .pp svg{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;fill:var(--c-cream)}
 #p1 .photo .pp .b{display:none}#p1 .photo .pp.is-p .a{display:none}#p1 .photo .pp.is-p .b{display:inline}
 #p1 .photo .pp:hover{background:rgba(var(--c-plum-rgb),.85)}
-#p1 .photo .pp:focus-visible{outline:2px solid var(--c-mauve);outline-offset:3px}
+#p1 .photo .pp:focus-visible{outline:2px solid var(--c-mauve);outline-offset:3px}#p1 .photo .pp:not(:focus-visible){clip-path:inset(50%);opacity:0;pointer-events:none}/* hidden on screen; shows only when reached with the keyboard */
 @media (max-width:980px){
 #p1 .photo{width:100%}
 #p1 header img{height:62px}
@@ -1236,9 +1236,10 @@ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,k=0,tm,paused=r
 function load(i){if(w[i].dataset.src){if(w[i].dataset.srcset){w[i].srcset=w[i].dataset.srcset;w[i].removeAttribute('data-srcset')}w[i].src=w[i].dataset.src;w[i].removeAttribute('data-src')}}
 addEventListener('load',function(){setTimeout(function(){load(1)},2000)});
 function show(n){n=(n+w.length)%w.length;if(n===k)return;load(n);load((n+1)%w.length);w[k].classList.remove('on');w[n].classList.add('on');k=n}
-function auto(){clearInterval(tm);if(paused)return;tm=setInterval(function(){var n=(k+1)%w.length;if(!w[n].complete||!w[n].naturalWidth)return;show(n)},4000)}
+function auto(){clearInterval(tm);if(paused||(typeof hov!=='undefined'&&hov))return;tm=setInterval(function(){var n=(k+1)%w.length;if(!w[n].complete||!w[n].naturalWidth)return;show(n)},4000)}
 function setP(v){paused=v;if(pp){pp.setAttribute('aria-pressed',v?'true':'false');pp.setAttribute('aria-label',v?'הפעלת החלפת התמונות':'עצירת החלפת התמונות');pp.classList.toggle('is-p',v)}auto()}
 if(pp){pp.addEventListener('click',function(){setP(!paused)});if(reduce)setP(true)}
+var hov=false;ph.addEventListener('mouseenter',function(){hov=true;clearInterval(tm)});ph.addEventListener('mouseleave',function(){hov=false;auto()});
 var x0=null,y0=0;
 ph.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 ph.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(k+(dx<0?1:-1));auto()}},{passive:true});
