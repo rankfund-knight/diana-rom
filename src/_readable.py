@@ -65,7 +65,8 @@ _SUMMARY = re.compile(r'<summary>((?:(?!</summary>).)*?<bdi(?:(?!</summary>).)*?
 
 def _wrap_summary(m):
     inner = m.group(1)
-    if inner.startswith('<span class="q-t">'):
+    # only plain question text: leave rows that hold their own layout (h3, icons, spans) alone
+    if inner.startswith('<') or re.search(r'<(?!/?bdi\b)', inner):
         return m.group(0)
     return '<summary><span class="q-t">' + inner + '</span></summary>'
 
