@@ -110,7 +110,7 @@ else:
 red = ''.join(f'{urllib.parse.quote(o)}  {n}  301\n' for o, n in OLD.items())
 if PROD:
     # הפניות מכתובות האתר הישן (וורדפרס), לפי תוכנית המעבר, סעיף 1
-    LEGACY = [('/מדיוניות-פרטיות', '/privacy'), ('/צור-קשר', '/'), ('/diana-rom', '/'), ('/blog', '/')]
+    LEGACY = [('/מדיוניות-פרטיות', '/privacy'), ('/צור-קשר', '/'), ('/diana-rom', '/'), ('/blog', '/'), ('/sample-page', '/'), ('/פוסט-לדוגמא-עם-תוכן', '/'), ('/פוסט-לדוגמא-עם-תוכן-2', '/'), ('/פוסט-לדוגמא-עם-תוכן-3', '/'), ('/category/uncategorized', '/'), ('/author/admin_wbtq5ps1', '/')]
     for src, dst in LEGACY:
         q = urllib.parse.quote(src)
         red += f'{q}  {dst}  301\n{q}/  {dst}  301\n'
