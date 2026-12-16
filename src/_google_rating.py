@@ -94,7 +94,8 @@ def badge(d):
     svg = (f'<svg viewBox="0 0 120 24" aria-hidden="true" focusable="false">'
            f'<defs><clipPath id="grb-c"><rect width="{120 * pct:.1f}" height="24"/></clipPath></defs>'
            f'<g fill="rgba(95,66,88,.22)">{stars}</g><g fill="#E9A100" clip-path="url(#grb-c)">{stars}</g></svg>')
-    label = f"דירוג {t['rating']} מתוך 5 בגוגל, על סמך {t['reviews']}. נפתח בחלון חדש"
+    # starts with the visible words, so voice-control users can say what they see (WCAG 2.5.3)
+    label = f"{t['rating']} {t['reviews']} בגוגל: דירוג {t['rating']} מתוך 5. נפתח בחלון חדש"
     return (f'<a class="grb" href="{LISTING}" target="_blank" rel="noopener" aria-label="{label}">'
             f'<b dir="ltr">{t["rating"]}</b>{svg}<span>{t["reviews"]} <span class="g">בגוגל</span></span></a>')
 

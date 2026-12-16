@@ -28,6 +28,7 @@ _LABELS = [
     '#p8 .map .note', '#p8 .bottom', '#p8 .bottom a', '#p8 .credit',
     # reels, before/after tags and notes, legal pages
     '.reels .ig', '.ba .two span', '.ba .note', '.legal .upd', '.lnav a',
+    '.cookies', '.cookies button', '.cookies a',
 ]
 
 
