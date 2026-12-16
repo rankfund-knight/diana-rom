@@ -53,6 +53,7 @@ CSS = ('<style id="readable">@media (max-width:600px){'
        + 'html body #p8 .bottom,html body #p8 .bottom a,html body #p8 .credit{color:var(--c-ink,#233136)}'
        + '}'
        # 320px phones: header (logo + Instagram + WhatsApp) was ~40px wider than the screen
+       + '@media (max-width:600px){html body :is(.top,#p1 header) :is(.wa-btn,.ig-btn){gap:0}html body #p1 header{column-gap:18px}}'
        + '@media (max-width:340px){html body .hero.r1 .top img,html body #p1 header img{height:44px}}'
        + '</style>')
 
