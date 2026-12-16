@@ -43,7 +43,7 @@ CSS = ('<style id="readable">@media (max-width:600px){'
        # titles: the 300 weight reads thin at phone sizes; big decorative numbers stay light
        + 'html body :is(h1,h2):not(#p2 *){font-weight:400}'
        # treatment hero: the WhatsApp button and the kicker line under the title
-       + 'html body .hero .btn{font-size:15.5px;letter-spacing:.03em}'
+       + 'html body :is(.hero,.list-cta) .btn{font-size:15.5px;letter-spacing:.03em}'
        + 'html body .crumbs span{opacity:1}'
        # small text links get a taller tap area (WCAG 2.2: at least 24px)
        + 'html body :is(.crumbs a,.foot a,.lnav a,#p8 .bottom a){display:inline-block;padding-block:6px}'
