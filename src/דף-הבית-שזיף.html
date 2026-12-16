@@ -912,7 +912,7 @@ footer .bottom a,footer .ft a,#p8 .ft a{display:inline-block;padding:7px 0}
 <span id="why" class="anchor"></span>
 <section class="why grain" aria-labelledby="w-h">
   <div>
-    <img class="flower" src="נכסים/logo-flower.webp" alt="" aria-hidden="true" width="167" height="179" loading="lazy" data-nolb><p class="eyebrow">דיאנה רום · הסיפור שלנו</p>
+    <img class="flower" src="נכסים/logo-flower.webp" alt="" aria-hidden="true" width="128" height="137" loading="lazy" data-nolb><p class="eyebrow">דיאנה רום · הסיפור שלנו</p>
     <h2 id="w-h" class="serif">חמש נשים, שלושה דורות,<br><i>בית אחד</i></h2>
     <div class="text collapsed" id="story-text">
       <p>בשנת 1994 פתחנו את הדלת לקליניקה שלנו ביישוב עדי שבעמק יזרעאל.<br>מאז עברו יותר משלושה עשורים, עולם הקוסמטיקה השתנה, הטכנולוגיה התפתחה, ואנחנו המשכנו ללמוד, להתמקצע ולהתפתח יחד איתו.</p>
@@ -1391,7 +1391,7 @@ window.unloadMap=function(){const m=document.getElementById('gmap');if(!m)return
 <script>
 /* טיפולי שגרה במסכי מגע: לחיצה אחת. התמונה עוברת מסגול לצבע לרגע, וההמשך לדף מיד אחרי */
 (function(){
-  var touch = (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) && Math.min(screen.width, innerWidth) <= 900;
+  var touch = (navigator.maxTouchPoints > 0 || 'ontouchstart' in window) && (screen.width <= 900 || matchMedia('(max-width:900px)').matches);
   if (!touch) return;
   document.querySelectorAll('#p3 .stage').forEach(function(a){
     var x0=0,y0=0,moved=false;
