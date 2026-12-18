@@ -48,25 +48,33 @@ for n in ['og-share.jpg', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png']:
     shutil.copy(D / n, OUT / n)
 
 # פלטת הצבעים: מסנכרן את בלוק ה-:root בכל דף מתוך _palette.py (מקור אמת יחיד לצבעים)
-sys.path.insert(0, str(D)); import _palette, _fonts, _lightbox, _analytics, _google_rating, _readable
-for f in OUT.glob('*.html'):
+sys.path.insert(0, str(D)); import _palette, _fonts, _lightbox, _analytics, _google_rating, _readable, _blog
+# בלוג: blog.html + blog/<slug>.html מתוך blog-md/*.md
+BLOG_URLS, BLOG_WORDS = _blog.build(OUT)
+def ALL(): return list(OUT.glob('*.html')) + list(OUT.glob('blog/*.html'))
+for f in ALL():
     f.write_text(_readable.sync(_google_rating.sync(_analytics.sync(_lightbox.sync(_fonts.sync(_palette.sync(f.read_text(encoding='utf-8'))))))), encoding='utf-8')
 
 # קישורים פנימיים ישירות לכתובות הנקיות (בלי .html ובלי הפניות מיותרות)
-SLUGS = set(['index', 'treatments'] + PAGES + LEGAL)
+SLUGS = set(['index', 'treatments', 'blog'] + PAGES + LEGAL)
 def _href(m):
     slug, frag = m.group(1), m.group(2) or ''
     return m.group(0) if slug not in SLUGS else 'href="' + ('/' if slug == 'index' else '/' + slug) + frag + '"'
 def _js(m):
     return m.group(0) if m.group(1) not in SLUGS else "'/" + m.group(1) + "'"
-for f in OUT.glob('*.html'):
+for f in ALL():
     t = f.read_text(encoding='utf-8')
     t = re.sub(r'href="([a-z0-9\-]+)\.html((?:#[^"]*)?)"', _href, t)
     t = re.sub(r"'([a-z0-9\-]+)\.html'", _js, t)
     f.write_text(t, encoding='utf-8')
 
+for f in OUT.glob('blog/*.html'):
+    t = f.read_text(encoding='utf-8')
+    t = re.sub(r'(["(])נכסים/', r'\1/נכסים/', t)
+    f.write_text(t, encoding='utf-8')
+
 if PROD:
-    for f in OUT.glob('*.html'):
+    for f in ALL():
         t = f.read_text(encoding='utf-8')
         t = t.replace('<meta name="robots" content="noindex">', '')
         f.write_text(t, encoding='utf-8')
@@ -74,16 +82,16 @@ if PROD:
 # מזהה גרסה ייחודי: מחושב מתוכן כל קובצי ה-HTML וה-CSS/JS שבתוכם, ומוזרק לכל עמוד, ל-version.txt ולכותרת X-Build-Version
 import hashlib
 _h = hashlib.sha256()
-for f in sorted(OUT.glob('*.html')):
+for f in sorted(ALL()):
     _h.update(f.name.encode()); _h.update(f.read_bytes())
 VERSION = 'v' + TODAY.replace('-', '') + '-' + _h.hexdigest()[:8] + ('-prod' if PROD else '-test')
-for f in OUT.glob('*.html'):
+for f in ALL():
     t = f.read_text(encoding='utf-8')
     t = t.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="build-version" content="' + VERSION + '">', 1) if '<meta charset="utf-8">' in t else t.replace('<head>', '<head><meta name="build-version" content="' + VERSION + '">', 1)
     f.write_text(t, encoding='utf-8')
 (OUT / 'version.txt').write_text(VERSION + '\n' + ('production build (indexable)' if PROD else 'test build (noindex)') + '\nbuilt ' + datetime.datetime.now().isoformat(timespec='seconds') + '\n', encoding='utf-8')
 
-urls = ['/'] + ['/treatments'] + ['/' + n for n in PAGES] + ['/' + n for n in LEGAL]
+urls = ['/'] + ['/treatments'] + ['/' + n for n in PAGES] + BLOG_URLS + ['/' + n for n in LEGAL]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{DOMAIN}{u if u != "/" else "/"}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n'
 (OUT / 'sitemap.xml').write_text(sm, encoding='utf-8')
@@ -110,7 +118,7 @@ else:
 red = ''.join(f'{urllib.parse.quote(o)}  {n}  301\n' for o, n in OLD.items())
 if PROD:
     # הפניות מכתובות האתר הישן (וורדפרס), לפי תוכנית המעבר, סעיף 1
-    LEGACY = [('/מדיוניות-פרטיות', '/privacy'), ('/צור-קשר', '/'), ('/diana-rom', '/'), ('/blog', '/'), ('/sample-page', '/'), ('/פוסט-לדוגמא-עם-תוכן', '/'), ('/פוסט-לדוגמא-עם-תוכן-2', '/'), ('/פוסט-לדוגמא-עם-תוכן-3', '/'), ('/category/uncategorized', '/'), ('/author/admin_wbtq5ps1', '/')]
+    LEGACY = [('/מדיוניות-פרטיות', '/privacy'), ('/צור-קשר', '/'), ('/diana-rom', '/'), ('/sample-page', '/'), ('/פוסט-לדוגמא-עם-תוכן', '/'), ('/פוסט-לדוגמא-עם-תוכן-2', '/'), ('/פוסט-לדוגמא-עם-תוכן-3', '/'), ('/category/uncategorized', '/'), ('/author/admin_wbtq5ps1', '/')]
     for src, dst in LEGACY:
         q = urllib.parse.quote(src)
         red += f'{q}  {dst}  301\n{q}/  {dst}  301\n'
@@ -127,11 +135,11 @@ a{display:inline-block;background:var(--c-cream);color:var(--c-plum);text-decora
 
 # בדיקות
 bad = []
-for f in OUT.glob('*.html'):
+for f in ALL():
     t = f.read_text(encoding='utf-8')
-    for m in re.finditer(r'(?:src|href|srcset|data-src)="(נכסים/[^"\s,]+)', t):
+    for m in re.finditer(r'(?:src|href|srcset|data-src)="/?(נכסים/[^"\s,]+)', t):
         if not (OUT / m.group(1)).exists(): bad.append((f.name, m.group(1)))
-    for m in re.finditer(r'href="/([a-z0-9\-]*)(?:#[^"]*)?"', t):
+    for m in re.finditer(r'href="/([a-z0-9\-]*(?:/[a-z0-9\-]+)?)(?:#[^"]*)?"', t):
         p = m.group(1)
         if p and not (OUT / (p + '.html')).exists(): bad.append((f.name, '/' + p))
 print('built', OUT.name, len(list(OUT.glob('*.html'))), 'html', 'broken:', bad[:10], len(bad))
